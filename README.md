@@ -25,18 +25,17 @@
 
   ## Getting Started
 
-  ```bash
   npm install
   npm run dev
 
-  App runs at http://localhost:5173.
+  App runs at http://localhost:5173. 
 
-  Notes
+  ## Notes
 
   No API key required — Scryfall is free and open. Please respect their rate limit guidelines
   (https://scryfall.com/docs/api#rate-limits) (50–100ms between requests).
 
-  Built With AI Assistance
+  Built With AI Assistance and Initial Design on Figma
 
   This project was built with the help of Claude (https://claude.ai) (Anthropic), which assisted with project structure,
    component architecture, and feature implementation. A great learning experience combining React development with
