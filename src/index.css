@@ -1,0 +1,812 @@
+/* ---- Variáveis de cor — dia ---- */
+:root {
+    --bg:              #7da865;
+    --surface:         #f0f5ec;
+    --surface-hover:   #e3edd9;
+    --surface-hover-2: #d5e3c8;
+    --btn-bg:          white;
+    --btn-hover:       #e8f2e0;
+    --accent:          #4a8c3f;
+    --accent-hover:    #3d7834;
+    --accent-strong:   #2f5e28;
+    --accent-muted:    #8ab87e;
+    --placeholder:     #9abf8e;
+    --title-shadow:    #1a3a15;
+    --skel-base:       #c5d9bb;
+    --skel-shine:      #dcebd4;
+    --price-foil-bg:   #d5e8d5;
+    --price-foil-text: #5a9e5a;
+    --set-icon-filter: invert(45%) sepia(40%) saturate(600%) hue-rotate(80deg);
+}
+
+/* ---- Variáveis de cor — noite ---- */
+[data-theme="dark"] {
+    --bg:              #0f1e0d;
+    --surface:         #182a15;
+    --surface-hover:   #243d20;
+    --surface-hover-2: #2e4d28;
+    --btn-bg:          #182a15;
+    --btn-hover:       #243d20;
+    --accent:          #7abf6a;
+    --accent-hover:    #65aa55;
+    --accent-strong:   #a0d490;
+    --accent-muted:    #4a7a40;
+    --placeholder:     #3a5a32;
+    --title-shadow:    #000000;
+    --skel-base:       #182a15;
+    --skel-shine:      #243d20;
+    --price-foil-bg:   #1c3020;
+    --price-foil-text: #80c880;
+    --set-icon-filter: invert(75%) sepia(25%) saturate(400%) hue-rotate(80deg) brightness(1.2);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Nunito', sans-serif;
+}
+
+button {
+    outline: none;
+}
+
+body {
+    background-color: var(--bg);
+    min-height: 100vh;
+    transition: background-color 0.3s ease;
+}
+
+#root {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 32px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* ---- Título ---- */
+h1 {
+    font-family: 'Knewave', cursive;
+    font-size: 72px;
+    color: white;
+    text-shadow: 4px 4px 0px var(--title-shadow);
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* ---- Home container ---- */
+.home {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* ---- Search Bar ---- */
+.search-form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 32px;
+    width: 100%;
+    max-width: 520px;
+}
+
+/* wrapper ocupa o espaço do flex e permite posicionar o clear-btn dentro do input */
+.search-input-wrapper {
+    position: relative;
+    flex: 1;
+}
+
+.search-input {
+    width: 100%;
+    padding: 12px 40px 12px 24px; /* padding-right extra para não sobrepor o clear-btn */
+    border-radius: 999px;
+    border: none;
+    outline: none;
+    font-size: 18px;
+    font-family: 'Nunito', sans-serif;
+    background: var(--btn-bg);
+    color: var(--accent);
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+.search-input::placeholder {
+    color: var(--placeholder);
+}
+
+/* botão de clear posicionado dentro do input à direita */
+.clear-btn {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: var(--accent);
+    cursor: pointer;
+    font-size: 14px;
+    padding: 0;
+    line-height: 1;
+}
+
+.clear-btn:hover {
+    color: var(--accent-strong);
+}
+
+.search-btn {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: none;
+    background: var(--btn-bg);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+    transition: background 0.3s ease;
+}
+
+.search-btn:hover {
+    background: var(--btn-hover);
+}
+
+.search-icon {
+    width: 22px;
+    height: 22px;
+}
+
+/* ---- Load More button ---- */
+/* sits at the bottom of the card-grid scroll container */
+.load-more-btn {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 12px;
+    background: var(--surface-hover);
+    color: var(--accent);
+    font-family: 'Nunito', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+    flex-shrink: 0;
+}
+
+.load-more-btn:hover {
+    background: var(--surface-hover-2);
+}
+
+/* ---- Random Card button ---- */
+.random-btn {
+    margin-bottom: 32px;
+    padding: 10px 28px;
+    border: none;
+    border-radius: 999px;
+    background: var(--btn-bg);
+    color: var(--accent);
+    font-family: 'Nunito', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+.random-btn:hover {
+    background: var(--btn-hover);
+}
+
+/* ---- Layout principal (lista + filtro) ---- */
+.main-layout {
+    display: flex;
+    gap: 16px;
+    width: 100%;
+    align-items: stretch; /* faz o filtro ter a mesma altura que a lista */
+}
+
+/* ---- Filter Panel ---- */
+.filter-panel {
+    width: 260px;
+    min-width: 260px;
+    background: var(--surface);
+    border-radius: 20px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    overflow-y: auto;
+    transition: background 0.3s ease;
+}
+
+.filter-panel h2 {
+    font-family: 'Knewave', cursive;
+    font-size: 36px;
+    color: var(--accent-muted);
+}
+
+/* ---- Card List Container ---- */
+.card-grid {
+    flex: 1;
+    background: var(--surface);
+    border-radius: 20px;
+    padding: 16px;
+    max-height: 600px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    transition: background 0.3s ease;
+}
+
+/* ---- No results ---- */
+.no-results {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: var(--accent);
+    text-align: center;
+    padding: 40px 24px;
+}
+
+.no-results-icon {
+    font-size: 48px;
+    filter: grayscale(1) opacity(0.4);
+}
+
+.no-results-title {
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.no-results-subtitle {
+    font-size: 15px;
+    opacity: 0.7;
+    max-width: 320px;
+}
+
+/* ---- Card Item ---- */
+.card-item {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    align-items: flex-start;
+    padding: 8px;
+    height: 267px; /* altura fixa para não mudar de tamanho ao fazer flip */
+}
+
+.card-item img:not(.set-icon):not(.mana-symbol) {
+    width: 180px;
+    min-width: 180px;
+    height: 251px; /* altura fixa baseada na proporção real de uma carta MTG (180 * 88/63) */
+    object-fit: contain;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.card-item img:not(.set-icon):not(.mana-symbol):hover {
+    transform: scale(1.03);
+}
+
+.card-info {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: var(--accent);
+    overflow-y: auto; /* scroll se o texto for muito longo */
+    height: 100%;
+}
+
+.card-info .card-name {
+    font-size: 22px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+}
+
+/* mana symbols inline with the card name */
+.mana-cost {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.mana-symbol {
+    width: 18px;
+    height: 18px;
+}
+
+.card-info .card-type {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.card-info .card-oracle {
+    font-size: 16px;
+    white-space: pre-line; /* respeita as quebras de linha do texto da carta */
+}
+
+.card-info .card-artist {
+    font-size: 16px;
+}
+
+.card-info .card-set {
+    font-size: 14px;
+    font-style: italic;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* set icon SVG — tinted to match the design color */
+.set-icon {
+    width: 20px;
+    height: 20px;
+    min-width: 20px;
+    max-width: 20px;
+    opacity: 0.6;
+    filter: var(--set-icon-filter);
+    flex-shrink: 0;
+}
+
+.card-no-image {
+    width: 180px;
+    min-width: 180px;
+    aspect-ratio: 63 / 88;
+    background: var(--accent-muted);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    color: white;
+    cursor: pointer;
+}
+
+/* ---- Card image wrapper (para posicionar o flip button) ---- */
+.card-image-wrapper {
+    position: relative;
+    width: fit-content;
+    flex-shrink: 0;
+}
+
+/* ---- Flip button — fica por cima da imagem no canto inferior ---- */
+button.flip-btn {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.55);
+    border: none;
+    border-radius: 999px;
+    padding: 4px 14px;
+    color: white;
+    font-family: 'Nunito', sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    backdrop-filter: blur(4px);
+    white-space: nowrap;
+}
+
+button.flip-btn:hover {
+    background: rgba(0, 0, 0, 0.75);
+}
+
+/* ---- Toggle button (hamburger / X) ---- */
+.toggle-filter-btn {
+    position: fixed;
+    bottom: 32px;
+    left: 32px;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: none;
+    background: var(--surface);
+    color: var(--accent);
+    font-size: 24px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    transition: background 0.3s ease;
+}
+
+.toggle-filter-btn:hover {
+    background: var(--surface-hover);
+}
+
+/* ---- Theme toggle button (sol / lua) ---- */
+.theme-toggle-btn {
+    position: fixed;
+    bottom: 32px;
+    right: 32px;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: none;
+    background: var(--surface);
+    color: var(--accent);
+    font-size: 22px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    z-index: 50;
+    transition: background 0.3s ease;
+}
+
+.theme-toggle-btn:hover {
+    background: var(--surface-hover);
+}
+
+/* ---- Modal ---- */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+}
+
+.modal-content {
+    background: var(--surface);
+    border-radius: 20px;
+    padding: 24px;
+    width: 1700px;
+    max-width: 95vw;
+    height: 800px;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s ease;
+}
+
+.modal-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: var(--accent-muted);
+    border: none;
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    font-size: 16px;
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-close:hover {
+    background: var(--accent);
+}
+
+/* ---- Grelha de prints — 5 por linha, máx 2 linhas visíveis ---- */
+.modal-prints-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 220px);
+    gap: 16px;
+    padding: 8px;
+    justify-content: center;
+    max-height: 650px;
+    overflow-y: auto;
+}
+
+.modal-print-thumb {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+    opacity: 0.85;
+}
+
+.modal-print-thumb:hover {
+    transform: scale(1.03);
+    opacity: 1;
+}
+
+.modal-print-placeholder {
+    width: 100%;
+    aspect-ratio: 5 / 7;
+    border-radius: 12px;
+    background: rgba(196, 176, 154, 0.12);
+    border: 1.5px dashed rgba(196, 176, 154, 0.25);
+}
+
+/* ---- Card Page ---- */
+.card-page {
+    width: 100%;
+    padding: 24px;
+    position: relative; /* necessário para o bg ficar atrás do conteúdo */
+    min-height: 100vh;
+}
+
+/* fundo desfocado — a imagem da carta esticada e desfocada */
+.card-page-bg {
+    position: fixed;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    filter: blur(40px) brightness(0.4);
+    transform: scale(1.1); /* evita bordas brancas do blur */
+    z-index: -1;
+}
+
+/* row of action buttons at the top of CardPage */
+.card-page-actions {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+}
+
+.back-btn {
+    background: var(--surface);
+    border: none;
+    border-radius: 999px;
+    padding: 8px 20px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 16px;
+    color: var(--accent);
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.back-btn:hover {
+    background: var(--surface-hover);
+}
+
+.similar-btn {
+    background: var(--accent);
+    border: none;
+    border-radius: 999px;
+    padding: 8px 20px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 16px;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.similar-btn:hover {
+    background: var(--accent-hover);
+}
+
+.card-page-content {
+    display: flex;
+    gap: 32px;
+    align-items: flex-start;
+    background: var(--surface);
+    border-radius: 20px;
+    padding: 32px;
+    transition: background 0.3s ease;
+}
+
+.card-page-image {
+    width: 280px;
+    min-width: 280px;
+    border-radius: 12px;
+}
+
+/* ---- Card prices ---- */
+.card-prices {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 4px;
+}
+
+.price-tag {
+    background: var(--surface-hover);
+    color: var(--accent);
+    font-size: 14px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 999px;
+}
+
+/* foil price has a slightly different tint */
+.price-tag.foil {
+    background: var(--price-foil-bg);
+    color: var(--price-foil-text);
+}
+
+/* ---- Filter Panel Content ---- */
+.filter-section {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.filter-section h3 {
+    font-family: 'Nunito', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 10px;
+}
+
+/* ---- Color buttons ---- */
+.filter-colors {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.color-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 3px solid transparent;
+    cursor: pointer;
+    transition: border 0.2s ease, transform 0.2s ease;
+}
+
+.color-btn:hover {
+    transform: scale(1.15);
+}
+
+.color-btn.active {
+    border: 3px solid var(--accent);
+    transform: scale(1.15);
+}
+
+/* ---- Disabled filter options ---- */
+.color-btn.disabled {
+    opacity: 0.25;
+    cursor: not-allowed;
+}
+
+.filter-label.disabled {
+    opacity: 0.25;
+    cursor: not-allowed;
+}
+
+/* ---- Checkboxes ---- */
+.filter-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+    color: var(--accent);
+    cursor: pointer;
+    margin-bottom: 6px;
+}
+
+.filter-label input[type="checkbox"] {
+    accent-color: var(--accent);
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+}
+
+/* ---- Clear filters button ---- */
+.clear-filters-btn {
+    margin-top: 8px;
+    width: 100%;
+    padding: 8px;
+    border: none;
+    border-radius: 999px;
+    background: var(--accent-muted);
+    color: white;
+    font-family: 'Nunito', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.clear-filters-btn:hover {
+    background: var(--accent);
+}
+
+/* ---- Skeleton shimmer animation ---- */
+@keyframes shimmer {
+    0%   { background-position: -600px 0; }
+    100% { background-position:  600px 0; }
+}
+
+/* base style shared by all skeleton elements */
+.skeleton-image,
+.skeleton-line {
+    background: linear-gradient(90deg, var(--skel-base) 25%, var(--skel-shine) 50%, var(--skel-base) 75%);
+    background-size: 1200px 100%;
+    animation: shimmer 1.5s infinite linear;
+    border-radius: 8px;
+}
+
+/* matches the card image size */
+.skeleton-image {
+    width: 180px;
+    min-width: 180px;
+    height: 251px;
+    border-radius: 10px;
+    flex-shrink: 0;
+}
+
+.skeleton-name  { height: 22px; width: 70%; }
+.skeleton-type  { height: 18px; width: 50%; }
+.skeleton-oracle { height: 14px; width: 100%; }
+.skeleton-oracle.short { width: 60%; }
+.skeleton-small { height: 14px; width: 40%; }
+
+/* ---- Responsive — tablet and below ---- */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 48px;
+    }
+
+    /* filter and card grid stack vertically instead of side by side */
+    .main-layout {
+        flex-direction: column;
+    }
+
+    /* filter takes full width on small screens */
+    .filter-panel {
+        width: 100%;
+        min-width: unset;
+    }
+
+    /* card item height becomes flexible since the image shrinks */
+    .card-item {
+        height: auto;
+        min-height: 140px;
+    }
+
+    .card-item img {
+        width: 120px;
+        min-width: 120px;
+        height: auto;
+    }
+
+    /* card-info no longer needs to fill a fixed parent height */
+    .card-info {
+        height: auto;
+    }
+
+    /* card page stacks image above info */
+    .card-page-content {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .card-page-image {
+        width: 100%;
+        min-width: unset;
+        max-width: 280px;
+    }
+
+    /* modal grid adjusts to available width instead of fixed 5 columns */
+    .modal-prints-grid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    }
+}
+
+/* ---- Responsive — mobile ---- */
+@media (max-width: 480px) {
+    h1 {
+        font-size: 36px;
+    }
+
+    .search-form {
+        max-width: 100%;
+    }
+}
