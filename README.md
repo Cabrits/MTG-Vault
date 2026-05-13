@@ -1,16 +1,43 @@
-# React + Vite
+# MTG Vault
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+  A Magic: The Gathering card search and browsing app built with React + Vite, powered by the [Scryfall
+  API](https://scryfall.com/docs/api).
 
-Currently, two official plugins are available:
+  ## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+  - Search cards by name with real-time results
+  - Filter by color (exact match), type, and rarity
+  - View all alternative art prints for any card
+  - Full card detail page with flip support for double-faced cards
+  - Cardmarket prices (EUR + foil)
+  - Similar Cards suggestions based on oracle text
+  - Load More pagination without losing scroll position
+  - Loading skeletons while fetching
+  - Day/night mode toggle (persisted to localStorage)
+  - Responsive design (mobile + desktop)
 
-## React Compiler
+  ## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+  - [React](https://react.dev/) + [Vite](https://vitejs.dev/)
+  - [React Router](https://reactrouter.com/)
+  - [Axios](https://axios-http.com/)
+  - [Scryfall API](https://scryfall.com/docs/api)
 
-## Expanding the ESLint configuration
+  ## Getting Started
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+  npm install
+  npm run dev
+
+  App runs at http://localhost:5173. 
+
+  ## Notes
+
+  No API key required — Scryfall is free and open. Please respect their rate limit guidelines
+  (https://scryfall.com/docs/api#rate-limits) (50–100ms between requests).
+
+  Built With AI Assistance and Initial Design on Figma
+
+  This project was built with the help of Claude (https://claude.ai) (Anthropic), which assisted with project structure,
+   component architecture, and feature implementation. A great learning experience combining React development with
+  AI-assisted coding.
+  ```
